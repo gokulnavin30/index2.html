@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>JUKAIN FF Gaming Room</title>
+  <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+</head>
+
+<body>
+<a-scene background="color: #0f0f0f">
+
+  <!-- ================= ASSETS ================= -->
+  <a-assets>
+    <a-asset-item id="pcModel" src="gaming_pc_amazing_3.glb"></a-asset-item>
+    <audio id="bgMusic" src="gaming.mp3"></audio>
+  </a-assets>
+
+  <!-- ================= CAMERA ================= -->
+  <a-entity id="cameraRig" position="0 10 10">
+    <a-camera wasd-controls look-controls>
+      <a-cursor color="#00ffff"></a-cursor>
+    </a-camera>
+  </a-entity>
+
+  <!-- ================= LIGHTING ================= -->
+  <a-entity light="type: ambient; intensity: 0.7"></a-entity>
+  <a-entity light="type: directional; intensity: 1" position="2 4 2"></a-entity>
+
+  <a-entity light="type: point; intensity: 2; color: #00ffff"
+            position="0 3 0"
+            animation="property: light.color;
+                       dir: alternate;
+                       dur: 2000;
+                       loop: true;
+                       to: #ff00ff">
+  </a-entity>
+
+  <!-- ================= PC MODEL ================= -->
+  <a-entity id="gamingPC"
+            gltf-model="#pcModel"
+            position="0 0 -2"
+            scale="1.5 1.5 1.5"
+            rotation="0 180 0"
+            class="clickable">
+  </a-entity>
+
+  <!-- ================= USB OBJECT ================= -->
+  <a-box id="usbDrive"
+         position="1 0.8 -1.5"
+         depth="0.1"
+         height="0.1"
+         width="0.4"
+         color="#111"
+         class="clickable">
+  </a-box>
+
+  <!-- ================= INFO PANEL (IN FRONT OF CAMERA) ================= -->
+  <a-entity id="infoPanel" visible="false" position="0 10 -2">
+    <a-plane width="3.5" height="1.8" color="#000" opacity="0.85"></a-plane>
+    <a-text id="infoText"
+            value=""
+            align="center"
+            color="#00ffff"
+            width="3.2"
+            position="0 0 0.01">
+    </a-text>
+  </a-entity>
+
+  <!-- ================= BACKGROUND MUSIC ================= -->
+  <a-entity id="musicEntity"
+            sound="src: #bgMusic; loop: true; volume: 0.5">
+  </a-entity>
+
+  <!-- ================= SCRIPT ================= -->
+  <script>
+    const scene = document.querySelector('a-scene');
+    const pc = document.querySelector('#gamingPC');
+    const usb = document.querySelector('#usbDrive');
+    const panel = document.querySelector('#infoPanel');
+    const text = document.querySelector('#infoText');
+    const music = document.querySelector('#musicEntity');
+
+    let musicStarted = false;
+
+    // Start music on first click (browser safe)
+    scene.addEventListener('click', function () {
+      if (!musicStarted) {
+        music.components.sound.playSound();
+        musicStarted = true;
+      }
+    });
+
+    // PC Click
+    pc.addEventListener('click', function () {
+
+      panel.setAttribute('visible', true);
+
+      text.setAttribute('value',
+        '🔥 RGB Gaming PC\n\n' +
+        'Intel i7 Processor\n' +
+        'RTX Graphics Card\n' +
+        '16GB RAM\n' +
+        '1TB SSD\n' +
+        'Price: ₹89,999'
+      );
+
+      pc.setAttribute('animation',
+        'property: rotation; to: 0 540 0; dur: 3000'
+      );
+    });
+
+    // USB Click
+    usb.addEventListener('click', function () {
+
+      panel.setAttribute('visible', true);
+
+      text.setAttribute('value',
+        '💾 Gaming USB Drive\n\n' +
+        '128GB Storage\n' +
+        'USB 3.0 High Speed\n' +
+        'RGB Light Effect\n' +
+        'Price: ₹1,499'
+      );
+
+      usb.setAttribute('animation',
+        'property: rotation; to: 0 360 0; dur: 2000'
+      );
+    });
+
+  </script>
+
+</a-scene>
+</body>
+</html>
